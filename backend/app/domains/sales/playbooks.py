@@ -35,19 +35,19 @@ DEFAULT_PLAYBOOK: dict[str, Any] = {
          "subject": "Your website is ready, {{ business_name }}",
          "body": ("Hi {{ business_name }},\n\nYour website is ready. We built it from your public business "
                   "listing, and it's yours to claim for free.\n\nSee it and claim it here:\n{{ claim_url }}\n\n"
-                  "It takes about a minute.\n\nRegards,\nGumaWeb")},
+                  "It takes about a minute.\n\nRegards,\nGumazeus")},
         {"key": "resend", "channel": "email", "when": "not_opened", "ref": "intro", "hours": 48,
          "subject": "{{ business_name }}: your free website is waiting",
          "body": ("Hi {{ business_name }},\n\nIn case you missed it: your website is ready to claim, free.\n\n"
-                  "{{ claim_url }}\n\nRegards,\nGumaWeb")},
+                  "{{ claim_url }}\n\nRegards,\nGumazeus")},
         {"key": "waiting", "channel": "email", "when": "clicked_not_claimed", "hours": 24,
          "subject": "Your website is still waiting for you",
          "body": ("Hi {{ business_name }},\n\nYou took a look at your website. Claiming it is free and takes a "
-                  "minute; you can change anything afterwards.\n\n{{ claim_url }}\n\nRegards,\nGumaWeb")},
+                  "minute; you can change anything afterwards.\n\n{{ claim_url }}\n\nRegards,\nGumazeus")},
         {"key": "almost", "channel": "email", "when": "claim_abandoned", "hours": 2,
          "subject": "Almost done: finish claiming your website",
          "body": ("Hi {{ business_name }},\n\nYou're one step away from owning your website.\n\n"
-                  "{{ claim_url }}\n\nIf something didn't work, just reply to this email.\n\nRegards,\nGumaWeb")},
+                  "{{ claim_url }}\n\nIf something didn't work, just reply to this email.\n\nRegards,\nGumazeus")},
         {"key": "call", "channel": "call_task", "when": "no_engagement", "hours": 72, "min_score": 70,
          "title": "Call {{ business_name }} about their free website"},
     ],

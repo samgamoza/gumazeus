@@ -11,7 +11,7 @@ from typing import Protocol
 
 from app.core.config import Settings
 
-logger = logging.getLogger("gumaweb.notifications")
+logger = logging.getLogger("gumazeus.notifications")
 
 
 @dataclass(frozen=True)

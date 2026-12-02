@@ -2,9 +2,9 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
-import { Logo } from "@/components/logo";
+import { BrandLogo } from "@/components/logo";
 import { Alert, Button, Card, Field, Input } from "@/components/ui";
-import { ApiError, api, tokens } from "@/lib/api";
+import { api, problemMessage, tokens } from "@/lib/api";
 import type { TokenPair } from "@/lib/types";
 
 function VerifyForm() {
@@ -21,7 +21,7 @@ function VerifyForm() {
     setError("");
     try {
       const result = await api<{ status: string; message: string; tokens: TokenPair | null }>("/claims/verify", {
-        auth: false,
+        auth: false, timeoutMs: 15_000,
         body: { token, password: password || null },
       });
       if (result.tokens) {
@@ -31,19 +31,19 @@ function VerifyForm() {
       }
       setDone(result.message);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong");
+      setError(problemMessage(err));
     } finally {
       setBusy(false);
     }
   }
 
-  if (!token) return <Alert>This verification link is incomplete. Please use the link from your email.</Alert>;
+  if (!token) return <Alert>This verification link is incomplete. Open it again from the email we sent you, or copy the whole link into your browser.</Alert>;
   if (done) return <Alert tone="green">{done}</Alert>;
 
   return (
     <Card title="Confirm ownership">
       <form onSubmit={onSubmit} className="grid gap-4">
-        <p className="text-sm text-stone-600">Create a password to manage your website. If you already have a GumaWeb account, leave it blank.</p>
+        <p className="text-sm text-stone-600">Create a password to manage your website. If you already have a Gumazeus account, leave it blank.</p>
         <Field label="Password" hint="At least 10 characters.">
           <Input type="password" minLength={10} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </Field>
@@ -56,8 +56,8 @@ function VerifyForm() {
 
 export default function VerifyPage() {
   return (
-    <div className="mx-auto max-w-md px-5 py-10">
-      <Logo />
+    <div className="theme-gz mx-auto max-w-md px-5 py-10">
+      <BrandLogo />
       <h1 className="mb-6 mt-10 text-2xl font-semibold tracking-tight">Verify your claim</h1>
       <Suspense>
         <VerifyForm />

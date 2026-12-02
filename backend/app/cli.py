@@ -43,7 +43,7 @@ from app.services.website_service import WebsiteService
 from app.workers.factory_worker import FactoryWorker
 from app.workflows.website_generation import WebsiteGenerationWorkflow
 
-logger = logging.getLogger("gumaweb.cli")
+logger = logging.getLogger("gumazeus.cli")
 
 
 def cmd_generate(limit: int, publish: bool) -> dict[str, int]:
@@ -109,7 +109,7 @@ def cmd_suppress(db: Session, args: argparse.Namespace) -> object:
 def main(argv: list[str] | None = None) -> int:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_json)
-    parser = argparse.ArgumentParser(prog="gumaweb")
+    parser = argparse.ArgumentParser(prog="gumazeus")
     sub = parser.add_subparsers(dest="command", required=True)
     seed = sub.add_parser("seed")
     seed.add_argument("--demo", action="store_true", help="also create fictional demo businesses")
@@ -126,8 +126,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("rescore-prospects", help="refresh outbound priority scores; engagement decays (nightly)")
     sub.add_parser("outbound-tick", help="run one outbound engine pass now: enroll and send due playbook steps")
     mail = sub.add_parser("mail-bootstrap", help="first-run setup of a fresh Stalwart mail server")
-    mail.add_argument("--hostname", required=True, help="the mail server's public name, e.g. mail.gumaweb.io")
-    mail.add_argument("--domain", required=True, help="the platform's own mail domain, e.g. gumaweb.io")
+    mail.add_argument("--hostname", required=True, help="the mail server's public name, e.g. mail.gumazeus.io")
+    mail.add_argument("--domain", required=True, help="the platform's own mail domain, e.g. gumazeus.io")
     enqueue = sub.add_parser("enqueue")
     enqueue.add_argument("--limit", type=int, default=1000)
     enqueue.add_argument("--no-publish", action="store_true")

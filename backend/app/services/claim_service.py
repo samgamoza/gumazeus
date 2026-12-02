@@ -48,7 +48,7 @@ from app.services.providers import providers
 from app.services.publishing_service import PublishingService
 from app.services.support import Actor, EventType, audit, record_event
 
-logger = logging.getLogger("gumaweb.claims")
+logger = logging.getLogger("gumazeus.claims")
 
 # A private draft (owner-triggered publishing, A7) can be claimed from its claim link while in these states.
 CLAIMABLE_DRAFT_STATES = (WebsiteStatus.BLUEPRINT_READY, WebsiteStatus.BUILT)
@@ -114,7 +114,7 @@ class ClaimService:
             claim.otp_hash = hash_token(otp)
             claim.verification_token_hash = None
             self.db.flush()
-            providers.sms.send(phone or "", f"Your GumaWeb verification code is {otp}. It expires in "
+            providers.sms.send(phone or "", f"Your Gumazeus verification code is {otp}. It expires in "
                                             f"{self.settings.claim_token_ttl_hours} hours.")
         else:  # email link; business_identity also proves email ownership before review
             token = generate_url_token()
@@ -129,7 +129,7 @@ class ClaimService:
                     text=(
                         f"Hi {data.claimant_name},\n\nConfirm that you own {business.name} by opening this "
                         f"link:\n{link}\n\nThe link expires in {self.settings.claim_token_ttl_hours} hours. "
-                        "If you did not request this, ignore this email.\n\nGumaWeb"
+                        "If you did not request this, ignore this email.\n\nGumazeus"
                     ),
                 )
             )

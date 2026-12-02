@@ -26,7 +26,7 @@ DEFAULT_SEQUENCE: list[dict[str, Any]] = [
             "We have already created a professional website for you.\n\n"
             "View it here:\n{{ website_url }}\n\n"
             "You can claim ownership for free:\n{{ claim_url }}\n\n"
-            "Regards,\nGumaWeb"
+            "Regards,\nGumazeus"
         ),
     },
     {
@@ -36,7 +36,7 @@ DEFAULT_SEQUENCE: list[dict[str, Any]] = [
         "body": (
             "Hi {{ business_name }},\n\n"
             "Just a reminder that your website is live at {{ website_url }}.\n"
-            "Claim it for free to edit your details: {{ claim_url }}\n\nRegards,\nGumaWeb"
+            "Claim it for free to edit your details: {{ claim_url }}\n\nRegards,\nGumazeus"
         ),
     },
     {
@@ -47,7 +47,7 @@ DEFAULT_SEQUENCE: list[dict[str, Any]] = [
             "Hi {{ business_name }},\n\n"
             "Customers in {{ city }} search online before they call. Your website makes it easy for them to "
             "find your services, phone number and location.\n\n"
-            "See it here: {{ website_url }}\nClaim it for free: {{ claim_url }}\n\nRegards,\nGumaWeb"
+            "See it here: {{ website_url }}\nClaim it for free: {{ claim_url }}\n\nRegards,\nGumazeus"
         ),
     },
     {
@@ -57,7 +57,7 @@ DEFAULT_SEQUENCE: list[dict[str, Any]] = [
         "body": (
             "Hi {{ business_name }},\n\n"
             "This is our last reminder about the website we built for you: {{ website_url }}\n"
-            "Claim it any time: {{ claim_url }}\n\nRegards,\nGumaWeb"
+            "Claim it any time: {{ claim_url }}\n\nRegards,\nGumazeus"
         ),
     },
 ]

@@ -8,6 +8,7 @@ from pydantic import BaseModel, EmailStr, Field
 
 from app.domains.billing.enums import PlanCode, SubscriptionStatus
 from app.domains.customers.enums import CustomerStatus
+from app.schemas.analytics import DailyCount
 from app.schemas.common import ORMModel
 
 
@@ -79,6 +80,8 @@ class DashboardStats(BaseModel):
     page_views_30d: int
     leads_30d: int
     phone_clicks_30d: int
+    # One entry per UTC day for the last 30 days, oldest first, zero-filled (the portal's visits chart).
+    page_views_daily: list[DailyCount] = Field(default_factory=list)
 
 
 class SeoSummary(BaseModel):

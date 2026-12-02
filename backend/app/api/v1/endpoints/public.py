@@ -21,12 +21,15 @@ from app.repositories.repositories import WebsiteRepository
 from app.schemas.analytics import PublicSiteInfo, SiteEventIn
 from app.schemas.claim import ClaimStarted
 from app.schemas.engagement import BookingRequest, BookingResult, ChatIn, ChatOut, Slot
+from app.schemas.site_request import SiteRequest, SiteRequestAccepted
 from app.schemas.start import StartClaim, StartDetailsUpdate, StartInfo
 from app.services.analytics_service import AnalyticsService
 from app.services.booking_service import BookingService
 from app.services.chatbot_service import ChatbotService
 from app.services.claim_link_service import ClaimLinkService
+from app.services.draft_prep import DraftPrep
 from app.services.outreach_service import OutreachService
+from app.services.site_request_service import SiteRequestService
 
 router = APIRouter(prefix="/public", tags=["Public"])
 
@@ -159,11 +162,31 @@ def start_claim(token: str, body: StartClaim, request: Request, db: DbSession, s
                         expires_at=claim.expires_at, message=message)
 
 
+# --- Self-serve onboarding: an owner asks for a website -------------------------------------------
+@router.post("/site-requests", response_model=SiteRequestAccepted, status_code=status.HTTP_202_ACCEPTED,
+             summary="Ask for a website (emails a private claim link to the owner)")
+def site_request(body: SiteRequest, request: Request, db: DbSession, settings: AppSettings) -> SiteRequestAccepted:
+    if body.website:  # honeypot
+        raise ValidationFailedError("Invalid submission")
+    limiter = get_rate_limiter()
+    limiter.check("site-request-ip", client_ip(request) or "unknown", 5)
+    limiter.check("site-request-email", body.owner_email.lower(), 3)
+    return SiteRequestAccepted(message=SiteRequestService(db, settings).request(body, actor_for(request)))
+
+
+@router.get("/previews/{token}/{kind}", include_in_schema=False)
+def draft_preview_image(token: str, kind: str, db: DbSession, settings: AppSettings) -> Response:
+    """Preview image of a draft in an outreach email (A7b). Unguessable name; never indexed."""
+    data, media_type = DraftPrep(db, settings).image(token, kind)
+    return Response(content=data, media_type=media_type,
+                    headers={"X-Robots-Tag": "noindex", "Cache-Control": "public, max-age=86400"})
+
+
 @router.get("/outreach/unsubscribe/{token}", response_class=HTMLResponse, include_in_schema=False)
 def outreach_unsubscribe(token: str, db: DbSession, settings: AppSettings) -> HTMLResponse:
     ok = OutreachService(db, settings).unsubscribe(token)
     text = "You have been unsubscribed and will not receive further emails." if ok else "Link not recognized."
-    return HTMLResponse(f"<!doctype html><title>GumaWeb</title><p style='font-family:sans-serif'>{text}</p>")
+    return HTMLResponse(f"<!doctype html><title>Gumazeus</title><p style='font-family:sans-serif'>{text}</p>")
 
 
 # --- Phase 3: booking + chat (called by the widgets on generated sites) -----------------------

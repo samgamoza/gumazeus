@@ -21,7 +21,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import Settings
-from app.core.exceptions import GumaWebError
+from app.core.exceptions import GumazeusError
 from app.domains.website_factory.jobs import JobKind
 from app.models import Business, DomainEvent, FactoryJob, Website
 from app.schemas.website import RegenerateWebsiteRequest
@@ -31,7 +31,7 @@ from app.services.support import SYSTEM
 from app.services.website_service import WebsiteService
 from app.workflows.website_generation import WebsiteGenerationWorkflow
 
-logger = logging.getLogger("gumaweb.worker")
+logger = logging.getLogger("gumazeus.worker")
 
 Handler = Callable[[Session, Settings, dict[str, Any]], dict[str, Any]]
 
@@ -141,6 +141,12 @@ def _run_outbound(db: Session, settings: Settings, payload: dict[str, Any]) -> d
     return run_outbound_job(db, settings, payload)
 
 
+def _prepare_draft(db: Session, settings: Settings, payload: dict[str, Any]) -> dict[str, Any]:
+    from app.services.draft_prep import run_prepare_job
+
+    return run_prepare_job(db, settings, payload)
+
+
 HANDLERS: dict[JobKind, Handler] = {
     JobKind.GENERATE_WEBSITE: _generate,
     JobKind.REGENERATE_WEBSITE: _regenerate,
@@ -155,6 +161,7 @@ HANDLERS: dict[JobKind, Handler] = {
     JobKind.RUN_CAMPAIGN: _run_campaign,
     JobKind.SCRUB_SUPPRESSION: _scrub_suppression,
     JobKind.RUN_OUTBOUND: _run_outbound,
+    JobKind.PREPARE_DRAFT: _prepare_draft,
 }
 
 
@@ -183,7 +190,7 @@ class FactoryWorker:
             except Exception as exc:  # noqa: BLE001 - every failure is recorded on the job
                 db.rollback()
                 job = db.get(FactoryJob, job_id)
-                level = logging.WARNING if isinstance(exc, GumaWebError) else logging.ERROR
+                level = logging.WARNING if isinstance(exc, GumazeusError) else logging.ERROR
                 logger.log(level, "job %s (%s) failed: %s", job_id, job.kind, exc, exc_info=level == logging.ERROR)
                 queue.fail(job, f"{type(exc).__name__}: {exc}")
                 return True
@@ -199,7 +206,7 @@ class FactoryWorker:
         return processed
 
     def relay_events(self, batch_size: int = 500) -> int:
-        """Outbox relay: publish unprocessed domain events to the Redis stream `gumaweb:events`."""
+        """Outbox relay: publish unprocessed domain events to the Redis stream `gumazeus:events`."""
         if not self.settings.redis_url:
             return 0
         import redis
@@ -212,7 +219,7 @@ class FactoryWorker:
             ).all()
             for event in events:
                 client.xadd(
-                    "gumaweb:events",
+                    "gumazeus:events",
                     {"id": str(event.id), "type": event.event_type, "aggregate": event.aggregate_type,
                      "aggregate_id": event.aggregate_id, "payload": json.dumps(event.payload, default=str),
                      "occurred_at": event.occurred_at.isoformat()},
