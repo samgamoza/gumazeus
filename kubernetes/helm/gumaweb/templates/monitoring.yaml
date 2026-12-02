@@ -26,29 +26,29 @@ spec:
   groups:
     - name: gumaweb.api
       rules:
-        - alert: GumaWebApiHighErrorRate
+        - alert: GumazeusApiHighErrorRate
           expr: |
             sum(rate(gumaweb_http_requests_total{status=~"5.."}[5m]))
               / clamp_min(sum(rate(gumaweb_http_requests_total[5m])), 1) > 0.05
           for: 10m
           labels: { severity: critical }
-          annotations: { summary: "GumaWeb API 5xx rate above 5%" }
-        - alert: GumaWebApiSlow
+          annotations: { summary: "Gumazeus API 5xx rate above 5%" }
+        - alert: GumazeusApiSlow
           expr: |
             histogram_quantile(0.95, sum by (le) (rate(gumaweb_http_request_duration_seconds_bucket[5m]))) > 1
           for: 15m
           labels: { severity: warning }
-          annotations: { summary: "GumaWeb API p95 latency above 1s" }
-        - alert: GumaWebApiDown
+          annotations: { summary: "Gumazeus API p95 latency above 1s" }
+        - alert: GumazeusApiDown
           expr: absent(up{job=~".*{{ $name }}-api.*"} == 1)
           for: 5m
           labels: { severity: critical }
-          annotations: { summary: "No healthy GumaWeb API targets" }
+          annotations: { summary: "No healthy Gumazeus API targets" }
     - name: gumaweb.jobs
       rules:
-        - alert: GumaWebCronJobFailed
+        - alert: GumazeusCronJobFailed
           expr: kube_job_status_failed{namespace="{{ .Release.Namespace }}", job_name=~"{{ $name }}-(outreach|factory).*"} > 0
           for: 5m
           labels: { severity: warning }
-          annotations: { summary: "A GumaWeb factory or outreach job failed" }
+          annotations: { summary: "A Gumazeus factory or outreach job failed" }
 {{- end }}

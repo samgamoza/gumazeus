@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Inline so the utility reads --font-bricolage where next/font sets it (the landing page root), not at :root. */
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -14,6 +19,48 @@
   --color-brand-600: #0b875f;
   --color-brand-700: #0a6b4d;
   --color-brand-900: #063a2a;
+
+  /* "Success" stays green everywhere, whatever the brand accent is. */
+  --color-ok-50: #eefbf6;
+  --color-ok-100: #d5f5e7;
+  --color-ok-500: #12a173;
+  --color-ok-700: #0a6b4d;
+  --color-ok-900: #063a2a;
+
+  /* Amber from the logo's star: the accent on dark surfaces, where the navy would disappear.
+     (Kept under the "coral" name so existing utilities pick it up.) */
+  --color-coral-400: #f2b04a;
+  --color-coral-500: #eb9c1a;
+
+  /* Warm surface for owner-facing reassurance on the claim pages. */
+  --color-sand-50: #f8f3ea;
+  --color-sand-200: #e9dcc3;
+  --color-sand-700: #6b5530;
+  --color-sand-900: #3a2d17;
+
+  /* Landing page: warm paper, cocoa ink and a mango band, drawn from Philippine main-street signage. */
+  --color-cream-50: #fbf7f0;
+  --color-cream-100: #f3eadb;
+  --color-cream-200: #e6d8c0;
+  --color-cocoa-600: #6e5841;
+  --color-cocoa-700: #54412d;
+  --color-cocoa-900: #22190f;
+  --color-mango-300: #f7cf6a;
+  --color-mango-400: #f1b93b;
+}
+
+/*
+ * The Gumazeus logo's slate navy ("zeus") as the accent for everything owners and visitors see (public pages
+ * and the customer portal). Utilities read these variables where they're used, so the staff console, which
+ * sits outside .theme-gw, keeps the original green.
+ */
+.theme-gw {
+  --color-brand-50: #eef3f8;
+  --color-brand-100: #dae4ef;
+  --color-brand-500: #4a6a90;
+  --color-brand-600: #344e6e;
+  --color-brand-700: #283d57;
+  --color-brand-900: #17243a;
 }
 
 html {

@@ -68,7 +68,7 @@ def is_verified(txt_values: list[str], token: str) -> bool:
 
 
 def website_records(domain: str, *, cname_target: str, ipv4: str | None) -> list[DnsRecord]:
-    """Point the domain at GumaWeb. The bare domain can't be a CNAME, so it uses an A record."""
+    """Point the domain at Gumazeus. The bare domain can't be a CNAME, so it uses an A record."""
     records = [DnsRecord("CNAME", f"www.{domain}", cname_target, "Serves your website at www")]
     if ipv4:
         records.insert(0, DnsRecord("A", domain, ipv4, "Serves your website at the bare domain"))

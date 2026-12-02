@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Badge, Button, Card, Empty, Field, Input, Select, Stat, Textarea } from "@/components/ui";
+import { Alert, Badge, Button, Card, Empty, Field, Input, Select, Textarea } from "@/components/ui";
 import { ApiError, api, money } from "@/lib/api";
 import { MediaLibrary, SeoPanel, Thumb } from "@/components/media";
+import { FirstSteps, Reach } from "@/components/portal-overview";
 import type { ContentBlock, CustomerDashboard, Media, Plan } from "@/lib/types";
 
 const SECTION_LABELS: Record<string, string> = {
@@ -241,16 +242,12 @@ export default function PortalOverview() {
               </div>
               {dashboard.website && <Badge>{dashboard.website.status}</Badge>}
             </div>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <Stat label="Visits (30d)" value={dashboard.stats.page_views_30d} />
-              <Stat label="Leads (30d)" value={dashboard.stats.leads_30d} />
-              <Stat label="Phone taps (30d)" value={dashboard.stats.phone_clicks_30d} />
-              <Stat label="SEO score" value={dashboard.website?.seo_score ?? "—"} />
-            </div>
+            <FirstSteps dashboard={dashboard} media={media} />
+            <Reach dashboard={dashboard} />
             {dashboard.seo && <SeoPanel seo={dashboard.seo} />}
             <ContentEditor onSaved={load} media={media} />
-            <MediaLibrary media={media} onChange={load} />
-            <ProfileForm dashboard={dashboard} onSaved={setDashboard} />
+            <div id="photos" className="scroll-mt-6"><MediaLibrary media={media} onChange={load} /></div>
+            <div id="profile" className="scroll-mt-6"><ProfileForm dashboard={dashboard} onSaved={setDashboard} /></div>
             <Card title="Recent leads">
               {dashboard.recent_leads.length === 0 ? (
                 <Empty>Messages from your website&apos;s contact form will appear here.</Empty>

@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # --- Application -------------------------------------------------------
-    app_name: str = "GumaWeb"
+    app_name: str = "Gumazeus"
     environment: Literal["development", "test", "staging", "production"] = "development"
     debug: bool = False
     api_v1_prefix: str = "/api/v1"
@@ -83,7 +83,7 @@ class Settings(BaseSettings):
     smtp_user: str | None = None
     smtp_password: str | None = None
     smtp_use_tls: bool = False
-    email_from: str = "GumaWeb <hello@gumaweb.io>"
+    email_from: str = "Gumazeus <hello@gumaweb.io>"
     sms_backend: Literal["console"] = "console"
 
     # --- Business rules ----------------------------------------------------

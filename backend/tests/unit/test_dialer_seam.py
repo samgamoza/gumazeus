@@ -1,4 +1,4 @@
-"""The parked dialer seam: with no dialer connected, Gumaweb behaves as before."""
+"""The parked dialer seam: with no dialer connected, Gumazeus behaves as before."""
 
 from __future__ import annotations
 

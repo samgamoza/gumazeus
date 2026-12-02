@@ -1,4 +1,4 @@
-# GumaWeb Roadmap
+# Gumazeus Roadmap
 
 ## Phase 1 - MVP
 
@@ -144,4 +144,4 @@ Business Digitized
 Guma OS Adoption
 ```
 
-GumaWeb evolves from a website factory into a complete digital presence and business enablement platform for underserved SMEs.
+Gumazeus evolves from a website factory into a complete digital presence and business enablement platform for underserved SMEs.

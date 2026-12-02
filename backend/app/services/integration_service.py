@@ -127,7 +127,7 @@ class IntegrationService:
         return self.secret(row)
 
     def send_test(self, row: WebhookEndpoint) -> WebhookDelivery:
-        delivery = WebhookDelivery(endpoint_id=row.id, event_type="ping", payload={"message": "Hello from GumaWeb"})
+        delivery = WebhookDelivery(endpoint_id=row.id, event_type="ping", payload={"message": "Hello from Gumazeus"})
         self.db.add(delivery)
         self.db.flush()
         JobQueue(self.db).enqueue(JobKind.DELIVER_WEBHOOK, {"delivery_id": str(delivery.id)}, priority=10,

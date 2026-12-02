@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, time, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -23,6 +23,7 @@ from app.repositories.repositories import (
     SubscriptionRepository,
     WebsiteRepository,
 )
+from app.schemas.analytics import DailyCount
 from app.schemas.customer import (
     CustomerDashboard,
     CustomerProfileUpdate,
@@ -61,8 +62,13 @@ class CustomerService:
 
     def dashboard(self, customer: Customer) -> CustomerDashboard:
         website = self.websites.by_business(customer.business_id)
-        since = datetime.now(UTC) - timedelta(days=30)
-        stats = DashboardStats(page_views_30d=0, leads_30d=0, phone_clicks_30d=0)
+        # "Last 30 days" = today and the 29 UTC calendar days before it, so the totals and the daily chart agree.
+        today = datetime.now(UTC).date()
+        first_day = today - timedelta(days=29)
+        since = datetime.combine(first_day, time.min, tzinfo=UTC)
+        days = [first_day + timedelta(days=n) for n in range(30)]
+        stats = DashboardStats(page_views_30d=0, leads_30d=0, phone_clicks_30d=0,
+                               page_views_daily=[DailyCount(day=d, count=0) for d in days])
         leads: list[Lead] = []
         if website:
             counts = dict(
@@ -75,10 +81,17 @@ class CustomerService:
             leads_30d = self.db.scalar(
                 select(func.count(Lead.id)).where(Lead.website_id == website.id, Lead.created_at >= since)
             ) or 0
+            per_day: dict = {}
+            for ts in self.db.scalars(select(SiteEvent.occurred_at).where(
+                    SiteEvent.website_id == website.id, SiteEvent.event_type == SiteEventType.PAGE_VIEW,
+                    SiteEvent.occurred_at >= since)):
+                day = (ts if ts.tzinfo else ts.replace(tzinfo=UTC)).astimezone(UTC).date()
+                per_day[day] = per_day.get(day, 0) + 1
             stats = DashboardStats(
                 page_views_30d=counts.get(SiteEventType.PAGE_VIEW, 0),
                 leads_30d=leads_30d,
                 phone_clicks_30d=counts.get(SiteEventType.PHONE_CLICK, 0),
+                page_views_daily=[DailyCount(day=d, count=per_day.get(d, 0)) for d in days],
             )
             leads = list(self.db.scalars(
                 select(Lead).where(Lead.website_id == website.id).order_by(Lead.created_at.desc()).limit(5)

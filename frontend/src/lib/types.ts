@@ -227,7 +227,11 @@ export interface CustomerDashboard {
     quality_score: number | null; seo_score: number | null; published_at: string | null;
   } | null;
   plan: Plan;
-  stats: { page_views_30d: number; leads_30d: number; phone_clicks_30d: number };
+  stats: {
+    page_views_30d: number; leads_30d: number; phone_clicks_30d: number;
+    /** Last 30 UTC days, oldest first, zero-filled. */
+    page_views_daily: { day: string; count: number }[];
+  };
   recent_leads: Lead[];
   seo: { score: number; content_gaps: ContentGap[] } | null;
 }

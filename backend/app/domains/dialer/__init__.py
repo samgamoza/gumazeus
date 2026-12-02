@@ -1,7 +1,7 @@
 """Outbound dialer seam (parked: see docs/OUTREACH_DIALER_BRIDGE_PLAN.md).
 
-Gumaweb decides *who* is worth calling; a dialer (GumaDial, later) decides whether and when a call may happen
-and reports what happened. This module fixes the shape of that conversation so the rest of Gumaweb (the sales
+Gumazeus decides *who* is worth calling; a dialer (GumaDial, later) decides whether and when a call may happen
+and reports what happened. This module fixes the shape of that conversation so the rest of Gumazeus (the sales
 CRM, voice campaigns) can depend on it now. Only `NullDialer` exists until GumaDial ships its Integration API;
 then a `GumaDialDialer` is added here and selected with `DIALER_PROVIDER=gumadial`. Nothing else changes.
 
@@ -98,7 +98,7 @@ class Dialer(Protocol):
 
 
 class NullDialer:
-    """No dialer connected: Gumaweb works exactly as before; calls are logged by hand in the sales CRM."""
+    """No dialer connected: Gumazeus works exactly as before; calls are logged by hand in the sales CRM."""
 
     name = "none"
 
@@ -112,11 +112,11 @@ class NullDialer:
         return OutcomePage(events=[], next_cursor=cursor)  # nothing to sync: the outcome job is a no-op
 
     def push_suppressions(self, phones_e164: list[str], reason: str) -> None:
-        return None  # nowhere to forward to; Gumaweb's own suppression list still applies
+        return None  # nowhere to forward to; Gumazeus's own suppression list still applies
 
 
 def to_e164(phone: str | None) -> str | None:
-    """Gumaweb stores phones as digits ("639171234567"); dialers need E.164 ("+639171234567")."""
+    """Gumazeus stores phones as digits ("639171234567"); dialers need E.164 ("+639171234567")."""
     if not phone:
         return None
     digits = "".join(ch for ch in phone if ch.isdigit())

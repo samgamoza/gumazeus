@@ -5,7 +5,7 @@
 
 ## 1. Shape of the system
 
-GumaWeb is a **modular monolith**: one FastAPI deployable whose code is split along bounded contexts
+Gumazeus is a **modular monolith**: one FastAPI deployable whose code is split along bounded contexts
 with one-directional dependencies. Each context can be extracted into its own service (doc 18's
 `api / builder / outreach / ...` charts) without rewriting domain logic.
 
@@ -131,7 +131,7 @@ management) go to `audit_logs` with actor, role and IP.
 
 **Integrity rule:** generated copy never invents facts. It makes no claims about years in business,
 awards or prices, and it never fabricates testimonials. The testimonial and gallery components
-render nothing until real data exists. Every unclaimed site discloses that GumaWeb created it from
+render nothing until real data exists. Every unclaimed site discloses that Gumazeus created it from
 public information.
 
 ## 8. Key decisions
@@ -402,7 +402,7 @@ owner adds bellavista.ph ─▶ TXT _gumaweb.bellavista.ph = gumaweb-verify=<tok
 - **DNS records.** We show Stalwart's records rather than computing our own. MX, SPF, DKIM and DMARC are marked
   required. "Check DNS" refreshes the records (keys appear and rotate asynchronously) and compares them with
   real DNS.
-- **Passwords** are generated (~96 bits), sent to the mail server and shown to the owner once. GumaWeb never
+- **Passwords** are generated (~96 bits), sent to the mail server and shown to the owner once. Gumazeus never
   stores them.
 - **Limits.** Professional includes 5 mailboxes and Business Plus 20; forwards don't count. `postmaster@` and
   `abuse@` are reserved.

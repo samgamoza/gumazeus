@@ -1,5 +1,5 @@
 # Namespace structure from 18-kubernetes-deployment.
-# Phase 1 runs every GumaWeb workload from the Helm release in guma-core (the generated-sites
+# Phase 1 runs every Gumazeus workload from the Helm release in guma-core (the generated-sites
 # volume must share a namespace with the API that writes it). guma-websites becomes the
 # static/CDN tier once sites are served from object storage; guma-ai hosts GPU inference.
 apiVersion: v1

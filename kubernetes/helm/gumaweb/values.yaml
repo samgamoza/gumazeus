@@ -18,7 +18,7 @@ config:
   emailBackend: smtp
   smtpHost: postfix.guma-system.svc.cluster.local
   smtpPort: "25"
-  emailFrom: "GumaWeb <hello@gumaweb.io>"
+  emailFrom: "Gumazeus <hello@gumaweb.io>"
   aiEnabled: false
   llmBaseUrl: http://vllm.guma-ai.svc.cluster.local:8000/v1
   llmPrimaryModel: Qwen/Qwen2.5-14B-Instruct

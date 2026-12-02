@@ -1,4 +1,4 @@
-# GumaWeb API image. Build from the repository root (the image bundles /templates):
+# Gumazeus API image. Build from the repository root (the image bundles /templates):
 #   docker build -f backend/Dockerfile -t gumaweb/api:dev .
 # Worker image with headless Chromium for draft preview images (PREVIEW_CAPTURE_BACKEND=playwright):
 #   docker build -f backend/Dockerfile --build-arg WITH_PREVIEWS=true -t gumaweb/worker:dev .

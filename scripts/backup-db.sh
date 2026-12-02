@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Logical backup of the GumaWeb database (daily backups, 19-security-compliance).
+# Logical backup of the Gumazeus database (daily backups, 19-security-compliance).
 # Production should rely on CloudNativePG continuous archiving (RPO 1h); this covers ad-hoc/dev use.
 #   DATABASE_URL=postgresql://gumaweb:...@host:5432/gumaweb scripts/backup-db.sh /backups
 set -euo pipefail

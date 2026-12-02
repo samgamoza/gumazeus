@@ -226,7 +226,7 @@ def _google_text(g: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-README = """{name} - presence kit from GumaWeb
+README = """{name} - presence kit from Gumazeus
 
 images/        Profile picture, covers, story and post images, sized for each platform.
 social/        Bios (each within the platform's limit), hashtags and a first week of posts.

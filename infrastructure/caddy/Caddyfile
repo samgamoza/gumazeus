@@ -1,7 +1,7 @@
 # TLS edge for customers' custom domains (Phase 5).
 #
 # Caddy obtains a certificate the first time a domain is visited ("on-demand TLS"), but only after
-# asking the GumaWeb API whether the domain is verified and serving a site, so nobody can make us
+# asking the Gumazeus API whether the domain is verified and serving a site, so nobody can make us
 # request certificates for arbitrary names. *.gumaweb.io stays on the Kubernetes ingress (wildcard cert).
 #
 #   GUMAWEB_TLS_ASK_URL  e.g. http://api:8000/api/v1/public/domains/tls-check

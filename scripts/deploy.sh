@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy/upgrade GumaWeb to the current kube context.
+# Deploy/upgrade Gumazeus to the current kube context.
 #   TAG=0.1.0 scripts/deploy.sh [values-file]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

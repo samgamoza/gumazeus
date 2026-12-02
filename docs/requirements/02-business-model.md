@@ -22,7 +22,7 @@ High friction.
 
 ---
 
-## GumaWeb Model
+## Gumazeus Model
 
 ```text
 Directory Record

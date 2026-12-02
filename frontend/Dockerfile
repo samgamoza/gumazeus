@@ -1,4 +1,4 @@
-# GumaWeb portal (admin console + customer portal + claim flow)
+# Gumazeus portal (admin console + customer portal + claim flow)
 FROM node:22-alpine AS deps
 RUN corepack enable
 WORKDIR /app

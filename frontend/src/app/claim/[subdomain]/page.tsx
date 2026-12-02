@@ -2,9 +2,11 @@
 
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { Logo } from "@/components/logo";
+import { WhyThisSite } from "@/components/claim-trust";
+import { BrandLogo } from "@/components/logo";
+import { Bone, LoadProblem, Loading } from "@/components/public-states";
 import { Alert, Button, Card, Field, Input } from "@/components/ui";
-import { ApiError, api, tokens } from "@/lib/api";
+import { ApiError, api, problemMessage, tokens } from "@/lib/api";
 import type { PublicSiteInfo, TokenPair } from "@/lib/types";
 
 type Method = "email" | "sms" | "business_identity";
@@ -16,7 +18,8 @@ function ClaimFlow() {
   const search = useSearchParams();
   const router = useRouter();
   const [site, setSite] = useState<PublicSiteInfo | null>(null);
-  const [loadError, setLoadError] = useState("");
+  const [loadError, setLoadError] = useState<{ title: string; message: string; retry: boolean } | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [form, setForm] = useState({ name: "", email: "", phone: "", registration: "" });
   const [method, setMethod] = useState<Method>("email");
   const [started, setStarted] = useState<Started | null>(null);
@@ -26,10 +29,15 @@ function ClaimFlow() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    api<PublicSiteInfo>(`/public/sites/${subdomain}`, { auth: false })
+    setLoadError(null);
+    api<PublicSiteInfo>(`/public/sites/${subdomain}`, { auth: false, timeoutMs: 15_000 })
       .then(setSite)
-      .catch(() => setLoadError("We couldn't find a website at this address."));
-  }, [subdomain]);
+      .catch((err) => setLoadError(
+        err instanceof ApiError && err.status === 404
+          ? { title: "We couldn't find this website", message: `There's no Gumazeus website at ${subdomain}.gumaweb.io. Check the address in our email or message, or search again from the home page.`, retry: false }
+          : { title: "We couldn't load this page", message: problemMessage(err), retry: true },
+      ));
+  }, [subdomain, attempt]);
 
   async function start(e: React.FormEvent) {
     e.preventDefault();
@@ -37,7 +45,7 @@ function ClaimFlow() {
     setError("");
     try {
       const result = await api<Started>("/claims", {
-        auth: false,
+        auth: false, timeoutMs: 15_000,
         body: {
           subdomain,
           claimant_name: form.name,
@@ -50,7 +58,7 @@ function ClaimFlow() {
       });
       setStarted(result);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong");
+      setError(problemMessage(err));
     } finally {
       setBusy(false);
     }
@@ -63,7 +71,7 @@ function ClaimFlow() {
     setError("");
     try {
       const result = await api<{ status: string; message: string; tokens: TokenPair | null }>("/claims/verify", {
-        auth: false,
+        auth: false, timeoutMs: 15_000,
         body: { claim_id: started.claim_id, otp, password: password || null },
       });
       if (result.tokens) {
@@ -73,16 +81,36 @@ function ClaimFlow() {
         setStarted({ ...started, status: result.status, message: result.message });
       }
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Something went wrong");
+      setError(problemMessage(err));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <div className="mx-auto max-w-xl px-5 py-10">
-      <Logo />
-      {loadError && <div className="mt-10"><Alert>{loadError}</Alert></div>}
+    <div className="theme-gw mx-auto max-w-xl px-5 py-10">
+      <BrandLogo />
+      {loadError && (
+        <div className="mt-10">
+          <LoadProblem title={loadError.title} message={loadError.message} onRetry={loadError.retry ? () => setAttempt((n) => n + 1) : undefined} />
+          {!loadError.retry && (
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+              <a href="/get-started" className="text-brand-700 underline underline-offset-2">Ask us to make a website</a>
+              <a href="/" className="text-brand-700 underline underline-offset-2">Back to the home page</a>
+            </div>
+          )}
+        </div>
+      )}
+      {!site && !loadError && (
+        <Loading label="Loading the website details…">
+          <div className="mt-10 grid gap-3">
+            <Bone className="h-9 w-3/4" />
+            <Bone className="h-5 w-48" />
+            <Bone className="mt-3 h-12 w-full rounded-xl" />
+            <Bone className="mt-3 h-80 w-full rounded-xl" />
+          </div>
+        </Loading>
+      )}
       {site && (
         <>
           <h1 className="mt-10 text-3xl font-semibold tracking-tight">Claim {site.business_name}</h1>
@@ -93,10 +121,12 @@ function ClaimFlow() {
             )}
           </p>
 
+          {!site.is_claimed && <div className="mt-6"><WhyThisSite published /></div>}
+
           {site.is_claimed ? (
             <div className="mt-8"><Alert tone="amber">This website has already been claimed by its owner.</Alert></div>
           ) : !started ? (
-            <Card className="mt-8">
+            <Card className="mt-6">
               <form onSubmit={start} className="grid gap-4">
                 <Field label="Your name">
                   <Input required minLength={2} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
@@ -129,7 +159,7 @@ function ClaimFlow() {
                 )}
                 <Alert>{error}</Alert>
                 <Button type="submit" busy={busy}>Claim this website</Button>
-                <p className="text-xs text-stone-500">Claiming is free. You can remove the website at any time.</p>
+                <p className="text-xs text-stone-600">Claiming is free, and you can change anything on your website afterwards.</p>
               </form>
             </Card>
           ) : started.method === "sms" && started.status === "pending_verification" ? (
@@ -137,9 +167,9 @@ function ClaimFlow() {
               <form onSubmit={verifyOtp} className="grid gap-4">
                 <p className="text-sm text-stone-600">{started.message}</p>
                 <Field label="6-digit code">
-                  <Input inputMode="numeric" pattern="\d{6}" required value={otp} onChange={(e) => setOtp(e.target.value)} />
+                  <Input inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="\d{6}" required value={otp} onChange={(e) => setOtp(e.target.value)} />
                 </Field>
-                <Field label="Create a password" hint="At least 10 characters. Leave blank if you already have an account.">
+                <Field label="Create a password" hint="At least 10 characters. Already have a Gumazeus account? Leave this empty.">
                   <Input type="password" minLength={10} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 </Field>
                 <Alert>{error}</Alert>

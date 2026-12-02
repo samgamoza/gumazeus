@@ -1,4 +1,4 @@
-"""Post-deploy smoke test against a running GumaWeb stack (docker compose or Kubernetes).
+"""Post-deploy smoke test against a running Gumazeus stack (docker compose or Kubernetes).
 
     python tests/e2e/smoke_test.py --api http://localhost:8000 \
         --email admin@gumaweb.io --password 'ChangeMe!2026'

@@ -1,4 +1,4 @@
-"""GumaWeb API - application factory."""
+"""Gumazeus API - application factory."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     configure_logging(settings.log_level, settings.log_json)
 
     app = FastAPI(
-        title="GumaWeb API",
+        title="Gumazeus API",
         version="0.1.0",
         description="Autonomous Website Factory: discover → generate → publish → claim → convert.",
         docs_url="/docs",

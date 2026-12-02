@@ -1,8 +1,8 @@
-# GumaWeb Documentation
+# Gumazeus Documentation
 
 > **We already built your website. Claim it.**
 
-GumaWeb is an Autonomous Website Factory. It discovers businesses with little or no web presence,
+Gumazeus is an Autonomous Website Factory. It discovers businesses with little or no web presence,
 generates professional static websites for them, publishes them on `<business>.gumaweb.io`, tells the
 owners, and converts claimed sites into recurring SaaS customers.
 
