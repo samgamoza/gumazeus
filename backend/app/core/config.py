@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     log_json: bool = False
 
     # --- Persistence -------------------------------------------------------
-    database_url: str = "postgresql+psycopg://gumaweb:gumaweb@localhost:5432/gumaweb"
+    database_url: str = "postgresql+psycopg://gumazeus:gumazeus@localhost:5432/gumazeus"
     database_pool_size: int = 10
     database_echo: bool = False
     redis_url: str | None = None
@@ -42,14 +42,14 @@ class Settings(BaseSettings):
     # --- Public URLs -------------------------------------------------------
     frontend_url: str = "http://localhost:3000"
     api_public_url: str = "http://localhost:8000"
-    # {subdomain} is substituted. Production: https://{subdomain}.gumaweb.io/
+    # {subdomain} is substituted. Production: https://{subdomain}.gumazeus.io/
     site_url_template: str = "http://localhost:8080/{subdomain}/"
-    public_site_domain: str = "gumaweb.io"
+    public_site_domain: str = "gumazeus.io"
 
     # --- Custom domains (Phase 5) ------------------------------------------
     # Owners point www.<domain> here (CNAME) and the bare domain at custom_domain_ipv4 (A record),
     # both reaching the TLS edge (Caddy on-demand certificates, see infrastructure/caddy).
-    custom_domain_cname_target: str = "domains.gumaweb.io"
+    custom_domain_cname_target: str = "domains.gumazeus.io"
     custom_domain_ipv4: str | None = None
     custom_domain_scheme: Literal["https", "http"] = "https"
     max_custom_domains: int = 3
@@ -63,7 +63,7 @@ class Settings(BaseSettings):
     stalwart_url: str = "http://stalwart:8080"
     stalwart_username: str = "admin"
     stalwart_secret: str | None = None
-    mail_client_host: str = "mail.gumaweb.io"  # what owners enter in their mail apps (IMAP/SMTP)
+    mail_client_host: str = "mail.gumazeus.io"  # what owners enter in their mail apps (IMAP/SMTP)
     mailbox_quota_mb: int = 2048
 
     # --- Filesystem / storage ---------------------------------------------
@@ -71,7 +71,7 @@ class Settings(BaseSettings):
     generated_sites_dir: Path = REPO_ROOT / "generated-sites"
     storage_backend: Literal["local", "s3"] = "local"
     s3_endpoint_url: str | None = None
-    s3_bucket: str = "gumaweb-sites"
+    s3_bucket: str = "gumazeus-sites"
     s3_access_key: str | None = None
     s3_secret_key: str | None = None
     s3_region: str = "us-east-1"
@@ -83,7 +83,7 @@ class Settings(BaseSettings):
     smtp_user: str | None = None
     smtp_password: str | None = None
     smtp_use_tls: bool = False
-    email_from: str = "Gumazeus <hello@gumaweb.io>"
+    email_from: str = "Gumazeus <hello@gumazeus.io>"
     sms_backend: Literal["console"] = "console"
 
     # --- Business rules ----------------------------------------------------
@@ -99,7 +99,7 @@ class Settings(BaseSettings):
     # --- Live discovery (Guma OS port step 3) ------------------------------
     google_maps_api_key: str | None = None  # Places API (New), billing-enabled project
     overpass_endpoint: str = "https://overpass-api.de/api/interpreter"
-    discovery_user_agent: str = "GumaWebBot/1.0 (+https://gumaweb.io/bot)"
+    discovery_user_agent: str = "GumazeusBot/1.0 (+https://gumazeus.io/bot)"
     discovery_allow_fixture: bool | None = None  # default: on outside production
     discovery_query_delay_seconds: float = 1.5  # pause between campaign queries (Overpass fair use): keep it
 
@@ -159,7 +159,7 @@ class Settings(BaseSettings):
     webhook_disable_after_failures: int = 20
 
     # --- Bootstrap ---------------------------------------------------------
-    first_admin_email: str = "admin@gumaweb.io"
+    first_admin_email: str = "admin@gumazeus.io"
     first_admin_password: str = "ChangeMe!2026"
 
     @field_validator("cors_origins", mode="before")

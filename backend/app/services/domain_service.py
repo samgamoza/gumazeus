@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
-from app.core.exceptions import ConflictError, GumaWebError, NotFoundError, ValidationFailedError
+from app.core.exceptions import ConflictError, GumazeusError, NotFoundError, ValidationFailedError
 from app.domains.billing.entitlements import Feature, has_feature
 from app.domains.presence.domains import (
     is_verified,
@@ -29,10 +29,10 @@ from app.services.notifications import EmailMessage
 from app.services.providers import providers
 from app.services.support import Actor
 
-logger = logging.getLogger("gumaweb.domains")
+logger = logging.getLogger("gumazeus.domains")
 
 
-class DnsUnavailable(GumaWebError):
+class DnsUnavailable(GumazeusError):
     status_code = 503
     code = "dns_unavailable"
 

@@ -56,7 +56,7 @@ function VerifyForm() {
 
 export default function VerifyPage() {
   return (
-    <div className="theme-gw mx-auto max-w-md px-5 py-10">
+    <div className="theme-gz mx-auto max-w-md px-5 py-10">
       <BrandLogo />
       <h1 className="mb-6 mt-10 text-2xl font-semibold tracking-tight">Verify your claim</h1>
       <Suspense>

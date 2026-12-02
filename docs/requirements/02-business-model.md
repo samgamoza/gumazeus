@@ -54,7 +54,7 @@ Includes:
 
 Example:
 
-https://acme.gumaweb.io
+https://acme.gumazeus.io
 
 ---
 

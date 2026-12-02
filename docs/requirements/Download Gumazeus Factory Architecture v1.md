@@ -306,7 +306,7 @@ Advantages:
 ## Generated URL
 
 ```text
-abc-construction.gumaweb.io
+abc-construction.gumazeus.io
 ```
 
 ## Claim Banner
@@ -343,7 +343,7 @@ Hi ABC Construction,
 We noticed your company currently lacks a professional website.
 
 We've already created one for you:
-https://abc-construction.gumaweb.io
+https://abc-construction.gumazeus.io
 
 View it and claim ownership for free.
 ```

@@ -2,8 +2,8 @@ import type { TokenPair, User } from "./types";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
 
-const ACCESS = "gw_access";
-const REFRESH = "gw_refresh";
+const ACCESS = "gz_access";
+const REFRESH = "gz_refresh";
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string) {

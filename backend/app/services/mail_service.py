@@ -29,7 +29,7 @@ from app.services.entitlements import plan_for_business
 from app.services.mail_provider import EmailUnavailable
 from app.services.providers import providers
 
-logger = logging.getLogger("gumaweb.mail")
+logger = logging.getLogger("gumazeus.mail")
 
 
 def _password() -> str:

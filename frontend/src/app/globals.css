@@ -52,9 +52,9 @@
 /*
  * The Gumazeus logo's slate navy ("zeus") as the accent for everything owners and visitors see (public pages
  * and the customer portal). Utilities read these variables where they're used, so the staff console, which
- * sits outside .theme-gw, keeps the original green.
+ * sits outside .theme-gz, keeps the original green.
  */
-.theme-gw {
+.theme-gz {
   --color-brand-50: #eef3f8;
   --color-brand-100: #dae4ef;
   --color-brand-500: #4a6a90;

@@ -63,10 +63,10 @@ const QUESTIONS = [
 ];
 
 function toSlug(value: string) {
-  return value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.gumaweb\.io.*$/, "").replace(/\/.*$/, "");
+  return value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.gumazeus\.io.*$/, "").replace(/\/.*$/, "");
 }
 
-/** The real primary action: look up a site by its gumaweb.io address. */
+/** The real primary action: look up a site by its gumazeus.io address. */
 function FindForm({ tone = "light" }: { tone?: "light" | "dark" }) {
   const router = useRouter();
   const id = useId();
@@ -103,7 +103,7 @@ function FindForm({ tone = "light" }: { tone?: "light" | "dark" }) {
             aria-describedby={hint ? `${id}-hint` : undefined}
             className="h-full min-w-0 flex-1 bg-transparent text-base text-cocoa-900 placeholder:text-cocoa-600 focus:outline-none"
           />
-          <span className="shrink-0 text-base text-cocoa-600">.gumaweb.io</span>
+          <span className="shrink-0 text-base text-cocoa-600">.gumazeus.io</span>
         </div>
         <button
           type="submit"
@@ -130,7 +130,7 @@ function BrowserFrame({ slug, alt, priority, className }: { slug: string; alt: s
           <span className="size-2.5 rounded-full bg-cream-200" />
         </span>
         <span className="min-w-0 flex-1 truncate rounded-md bg-white px-2.5 py-1 text-xs text-cocoa-700 ring-1 ring-cream-200">
-          {slug}.gumaweb.io
+          {slug}.gumazeus.io
         </span>
       </div>
       <Image
@@ -160,7 +160,7 @@ export default function Home() {
   useEffect(loadPlans, [loadPlans]);
 
   return (
-    <div id="top" className={cx(display.variable, "theme-gw min-h-dvh bg-cream-50 text-cocoa-900 selection:bg-mango-300 selection:text-cocoa-900")}>
+    <div id="top" className={cx(display.variable, "theme-gz min-h-dvh bg-cream-50 text-cocoa-900 selection:bg-mango-300 selection:text-cocoa-900")}>
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <BrandLogo />
         <Link href="/login" className="-mr-3 inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-cocoa-700 hover:bg-cream-100 hover:text-cocoa-900">
@@ -252,7 +252,7 @@ export default function Home() {
                     />
                   </div>
                   <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm">
-                    <span className="truncate text-cocoa-700">{s.slug}.gumaweb.io</span>
+                    <span className="truncate text-cocoa-700">{s.slug}.gumazeus.io</span>
                     <span className="shrink-0 rounded-full bg-cream-50 px-2.5 py-0.5 text-xs font-medium text-cocoa-700 ring-1 ring-cream-200">Sample</span>
                   </figcaption>
                 </figure>

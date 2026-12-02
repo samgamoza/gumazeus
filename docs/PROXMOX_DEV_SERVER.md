@@ -25,13 +25,13 @@ any machine on your network. No domain, HTTPS or Kubernetes needed. For producti
 SSH into the VM and run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/samgamoza/gumaweb/main/scripts/proxmox-dev-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/samgamoza/gumazeus/main/scripts/proxmox-dev-setup.sh | bash
 ```
 
 If the repository is private, `git clone` it first (with a GitHub token or deploy key), then run
-`bash ~/gumaweb/scripts/proxmox-dev-setup.sh`.
+`bash ~/gumazeus/scripts/proxmox-dev-setup.sh`.
 
-The script installs Docker, clones the repo to `~/gumaweb`, writes `.env` (the VM's IP as `GW_HOST`, random
+The script installs Docker, clones the repo to `~/gumazeus`, writes `.env` (the VM's IP as `GZ_HOST`, random
 database/JWT secrets and admin password), and starts the stack. It prints the admin login. The first build takes
 several minutes; `docker compose ps` shows progress, and the `migrate` container exits once it has seeded.
 
@@ -44,18 +44,18 @@ Then, from your laptop:
 | Published sites | `http://<vm-ip>:8080/<subdomain>/` |
 | Mailpit (all outgoing email) | `http://<vm-ip>:8025` |
 
-Postgres and Redis listen only inside the VM. Use `docker compose exec postgres psql -U gumaweb` to reach the database.
+Postgres and Redis listen only inside the VM. Use `docker compose exec postgres psql -U gumazeus` to reach the database.
 
 ## 3. Day to day
 
-All commands run in `~/gumaweb` on the VM.
+All commands run in `~/gumazeus` on the VM.
 
 * **Deploy the latest `main`:** re-run `bash scripts/proxmox-dev-setup.sh` (it pulls and rebuilds, keeping `.env` and data).
   The API and worker mount `backend/app`, so a pull alone updates Python code; the API reloads it, and the worker
   needs `docker compose restart worker`.
 * **Logs:** `docker compose logs -f api worker`
 * **Reboots:** services restart automatically (`docker-compose.server.yml`, enabled through `COMPOSE_FILE` in `.env`).
-* **Changed `GW_HOST` or ports?** Run `docker compose up -d --build portal`, because the API URL is baked into the portal build.
+* **Changed `GZ_HOST` or ports?** Run `docker compose up -d --build portal`, because the API URL is baked into the portal build.
 * **Snapshots:** take a Proxmox snapshot before risky changes, since it is the quickest rollback.
 * **Start over with empty data:** `docker compose down -v && docker compose up -d --build` (deletes the database).
 

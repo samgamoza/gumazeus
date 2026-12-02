@@ -46,7 +46,7 @@ do-not-contact truth.
 | Machine API | customer API keys + signed outbound webhooks (`integration_service`) | **none**: users log in with session cookies; only telephony adapters post signed events |
 | Event stream | outbox events | call events published to Redis `org:{id}:events` (fire-and-forget); **dispositions are not published** |
 | Real calls | — | code-complete for Asterisk, **switched off** (`TELEPHONY_ADAPTER=mock`) |
-| Repo | GitHub `samgamoza/gumaweb` | **no git remote; 37 uncommitted files** on `master` |
+| Repo | GitHub `samgamoza/gumazeus` | **no git remote; 37 uncommitted files** on `master` |
 
 ## 3. Decision: a bridge, not a merge
 
@@ -90,7 +90,7 @@ session, and its actions are audited as `integration:<name>`.
 **Push contacts:** `POST /v1/integration/contact-batches`
 ```json
 { "batchRef": "gw:campaign:<uuid>:1", "listName": "Gumazeus — Angeles restaurants",
-  "contacts": [ { "externalRef": "gw:business:<uuid>", "companyName": "Santos Plumbing",
+  "contacts": [ { "externalRef": "gz:business:<uuid>", "companyName": "Santos Plumbing",
                   "firstName": null, "phoneE164": "+639171234567", "timezone": "Asia/Manila",
                   "score": 82, "dossier": { "siteUrl": "...", "claimUrl": "...?ref=<token>",
                   "industry": "plumbing", "city": "Angeles", "reasons": ["no website", "4.6★ 31 reviews"] } } ] }

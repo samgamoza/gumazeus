@@ -99,7 +99,7 @@ Unified operating system for SMEs.
 ### Modules
 
 ```yaml
-gumaweb:
+gumazeus:
 lead_intelligence:
 voice_ai:
 crm:

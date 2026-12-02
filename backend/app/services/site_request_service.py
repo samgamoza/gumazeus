@@ -36,7 +36,7 @@ from app.services.notifications import EmailMessage
 from app.services.providers import providers
 from app.services.support import Actor, audit
 
-logger = logging.getLogger("gumaweb.site_requests")
+logger = logging.getLogger("gumazeus.site_requests")
 SOURCE_REF = "self_request"
 ACCEPTED = ("Thanks! Check your email: we'll send you a private link to your new website within a few minutes. "
             "If it isn't there, look in your spam folder.")

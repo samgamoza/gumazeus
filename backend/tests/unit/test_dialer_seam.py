@@ -44,4 +44,4 @@ def test_to_e164(stored, expected):
 def test_unknown_provider_is_rejected():
     with pytest.raises(ValueError):
         build_dialer("gumadial")  # not built yet: arrives with its adapter
-    assert external_ref("abc") == "gw:business:abc"
+    assert external_ref("abc") == "gz:business:abc"

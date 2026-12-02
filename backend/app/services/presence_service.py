@@ -28,7 +28,7 @@ from app.repositories.repositories import WebsiteRepository
 from app.services.entitlements import plan_for_business
 from app.services.providers import providers
 
-logger = logging.getLogger("gumaweb.presence")
+logger = logging.getLogger("gumazeus.presence")
 PREFIX = "_assets/presence"
 
 

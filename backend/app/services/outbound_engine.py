@@ -51,7 +51,7 @@ from app.services.lead_compiler import day_start
 from app.services.outreach_service import OutreachService
 from app.services.prospect_service import ProspectService
 
-logger = logging.getLogger("gumaweb.outbound")
+logger = logging.getLogger("gumazeus.outbound")
 TOUCH_TYPES = (ActivityType.EMAIL_SENT,)  # SMS joins with its gateway (A4)
 
 

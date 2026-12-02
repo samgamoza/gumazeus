@@ -48,7 +48,7 @@ from app.services.providers import providers
 from app.services.publishing_service import PublishingService
 from app.services.support import Actor, EventType, audit, record_event
 
-logger = logging.getLogger("gumaweb.claims")
+logger = logging.getLogger("gumazeus.claims")
 
 # A private draft (owner-triggered publishing, A7) can be claimed from its claim link while in these states.
 CLAIMABLE_DRAFT_STATES = (WebsiteStatus.BLUEPRINT_READY, WebsiteStatus.BUILT)

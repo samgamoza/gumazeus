@@ -14,15 +14,15 @@ from typing import Any, Protocol
 
 import httpx
 
-from app.core.exceptions import ConflictError, GumaWebError
+from app.core.exceptions import ConflictError, GumazeusError
 
 
-class MailProviderError(GumaWebError):
+class MailProviderError(GumazeusError):
     status_code = 502
     code = "mail_server_error"
 
 
-class EmailUnavailable(GumaWebError):
+class EmailUnavailable(GumazeusError):
     status_code = 503
     code = "business_email_unavailable"
 

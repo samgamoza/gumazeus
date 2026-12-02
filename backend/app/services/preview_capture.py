@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-logger = logging.getLogger("gumaweb.previews")
+logger = logging.getLogger("gumazeus.previews")
 
 FONT_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com")
 
@@ -56,7 +56,7 @@ class PlaywrightCapture:
     def capture(self, files: dict[str, bytes]) -> list[Shot]:
         from playwright.sync_api import sync_playwright  # optional dependency: requirements/preview.txt
 
-        with tempfile.TemporaryDirectory(prefix="gw-preview-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="gz-preview-") as tmp:
             root = Path(tmp)
             for rel, data in files.items():
                 target = (root / rel).resolve()

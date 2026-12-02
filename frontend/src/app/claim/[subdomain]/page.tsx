@@ -34,7 +34,7 @@ function ClaimFlow() {
       .then(setSite)
       .catch((err) => setLoadError(
         err instanceof ApiError && err.status === 404
-          ? { title: "We couldn't find this website", message: `There's no Gumazeus website at ${subdomain}.gumaweb.io. Check the address in our email or message, or search again from the home page.`, retry: false }
+          ? { title: "We couldn't find this website", message: `There's no Gumazeus website at ${subdomain}.gumazeus.io. Check the address in our email or message, or search again from the home page.`, retry: false }
           : { title: "We couldn't load this page", message: problemMessage(err), retry: true },
       ));
   }, [subdomain, attempt]);
@@ -88,7 +88,7 @@ function ClaimFlow() {
   }
 
   return (
-    <div className="theme-gw mx-auto max-w-xl px-5 py-10">
+    <div className="theme-gz mx-auto max-w-xl px-5 py-10">
       <BrandLogo />
       {loadError && (
         <div className="mt-10">

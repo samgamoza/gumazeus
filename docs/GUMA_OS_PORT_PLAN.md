@@ -3,7 +3,7 @@
 > **Status:** proposed, 2026-11-25. **Source:** `samgamoza/guma-os` @ `dde193a` (branch `feat/live-full-cycle`).
 > **Target:** this repo (Gumazeus).
 > **Brand decision:** *Guma OS* is the company/platform name; *Gumazeus* is the product. This is a
-> **feature** port, not an architecture port — the code stays `gumaweb`.
+> **feature** port, not an architecture port — the code stays `gumazeus`.
 
 ## 1. Goal and rules
 

@@ -15,13 +15,13 @@ from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_
 
 from app.api.router import api_router
 from app.core.config import Settings, get_settings
-from app.core.exceptions import GumaWebError
+from app.core.exceptions import GumazeusError
 from app.core.logging import configure_logging
 
-logger = logging.getLogger("gumaweb.api")
+logger = logging.getLogger("gumazeus.api")
 
-REQUESTS = Counter("gumaweb_http_requests_total", "HTTP requests", ["method", "route", "status"])
-LATENCY = Histogram("gumaweb_http_request_duration_seconds", "HTTP request latency", ["method", "route"])
+REQUESTS = Counter("gumazeus_http_requests_total", "HTTP requests", ["method", "route", "status"])
+LATENCY = Histogram("gumazeus_http_request_duration_seconds", "HTTP request latency", ["method", "route"])
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -36,7 +36,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=f"{settings.api_v1_prefix}/openapi.json",
     )
 
-    # Generated sites (*.gumaweb.io, or the local static server) call the public endpoints.
+    # Generated sites (*.gumazeus.io, or the local static server) call the public endpoints.
     site_origin = rf"https://([a-z0-9-]+\.)?{re.escape(settings.public_site_domain)}"
     app.add_middleware(
         CORSMiddleware,
@@ -61,8 +61,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             response.headers.setdefault("X-Frame-Options", "DENY")  # a route may allow named framers via CSP
         return response
 
-    @app.exception_handler(GumaWebError)
-    async def domain_error_handler(_: Request, exc: GumaWebError) -> JSONResponse:
+    @app.exception_handler(GumazeusError)
+    async def domain_error_handler(_: Request, exc: GumazeusError) -> JSONResponse:
         return JSONResponse(status_code=exc.status_code, content={"error": exc.code, "detail": exc.message})
 
     @app.exception_handler(RequestValidationError)

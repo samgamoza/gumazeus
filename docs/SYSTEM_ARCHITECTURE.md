@@ -11,9 +11,9 @@ with one-directional dependencies. Each context can be extracted into its own se
 
 ```text
                          ┌──────────────────────── Kubernetes (guma-core) ─────────────────────────┐
- Business owner ──HTTPS──▶ ingress-nginx ─┬─ app.gumaweb.io ───▶ portal (Next.js 15)               │
-                         │                ├─ api.gumaweb.io ───▶ api (FastAPI, gunicorn/uvicorn)   │
- Site visitor ───HTTPS──▶│                └─ *.gumaweb.io ─────▶ sites (nginx, static files)       │
+ Business owner ──HTTPS──▶ ingress-nginx ─┬─ app.gumazeus.io ───▶ portal (Next.js 15)               │
+                         │                ├─ api.gumazeus.io ───▶ api (FastAPI, gunicorn/uvicorn)   │
+ Site visitor ───HTTPS──▶│                └─ *.gumazeus.io ─────▶ sites (nginx, static files)       │
                          │                                         ▲                              │
                          │  api ──▶ PostgreSQL (+pgvector)          │ RWX volume or MinIO bucket   │
                          │      ──▶ Redis (rate limits, events)     │                              │
@@ -180,7 +180,7 @@ business while queued or running. `python -m app.cli worker` runs anywhere (comp
 Each worker loops: claim one due job with `SELECT … FOR UPDATE SKIP LOCKED` → run its handler (`generate_website`,
 `regenerate_website`, `publish_website`) → mark it succeeded, or failed with exponential backoff (30 s × 2^n, capped at
 1 h, up to `max_attempts`). Jobs locked longer than 15 minutes are requeued (crashed worker). The same loop relays
-unprocessed `domain_events` to the Redis stream `gumaweb:events`. Measured on the Docker stack: 7 template-only sites
+unprocessed `domain_events` to the Redis stream `gumazeus:events`. Measured on the Docker stack: 7 template-only sites
 in about 2 s (80–220 ms each).
 
 ### 10.2 AI content pipeline (`agents/content_agent.py`)
@@ -286,7 +286,7 @@ contactability, buying intent in English or Filipino ("how much", "magkano", "ur
 repeat inbound touches, recency (decays after 7 days, penalized after 30), and qualification or deal value. Bands:
 hot ≥ 70, warm ≥ 40, cold, customer (won), closed (lost). Reasons are stored with the score and shown to the owner.
 Crossing into *hot* fires `lead_became_hot`. The CRM list sorts by score. Because recency decays without new touches,
-`gumaweb rescore-leads` refreshes every score without firing alerts. Run it nightly and once after upgrading, so
+`gumazeus rescore-leads` refreshes every score without firing alerts. Run it nightly and once after upgrading, so
 pre-Phase-4 contacts get scored.
 
 ### 12.3 Business automation (`domains/automation/rules.py`, `services/automation_service.py`)
@@ -327,8 +327,8 @@ hang-up never arrives are closed as abandoned after an hour by worker maintenanc
 same engine (`is_test`, no outbound events).
 
 ### 12.5 Integration layer (`domains/integrations/webhooks.py`, `services/integration_service.py`)
-- **API keys** (`gw_live_…`): only the SHA-256 hash is stored, and the key is shown once. A key acts as its owner on the customer API only; staff routes reject the customer role. Keys can be read-only, which blocks non-GET requests. They stop working when the plan loses integrations. Credential, key, webhook and billing changes require a real login session (`human_only`).
-- **Webhooks:** events `lead.captured`, `lead.hot`, `contact.stage_changed`, `appointment.booked`, `appointment.cancelled`, `call.completed` (plus a test `ping`). The body is `{id, type, created, data}`. Headers are `GumaWeb-Event`, `GumaWeb-Delivery` and `GumaWeb-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "t.body")>` (5-minute tolerance). Per-endpoint secrets are derived (`HMAC(server key, endpoint id : version)`), never stored, and rotate by bumping the version.
+- **API keys** (`gz_live_…`): only the SHA-256 hash is stored, and the key is shown once. A key acts as its owner on the customer API only; staff routes reject the customer role. Keys can be read-only, which blocks non-GET requests. They stop working when the plan loses integrations. Credential, key, webhook and billing changes require a real login session (`human_only`).
+- **Webhooks:** events `lead.captured`, `lead.hot`, `contact.stage_changed`, `appointment.booked`, `appointment.cancelled`, `call.completed` (plus a test `ping`). The body is `{id, type, created, data}`. Headers are `Gumazeus-Event`, `Gumazeus-Delivery` and `Gumazeus-Signature: t=<unix>,v1=<hex HMAC-SHA256(secret, "t.body")>` (5-minute tolerance). Per-endpoint secrets are derived (`HMAC(server key, endpoint id : version)`), never stored, and rotate by bumping the version.
 - **SSRF defence:** http(s) only, no userinfo, every resolved address must be public, HTTPS is required in production, the URL is re-validated at send time against DNS rebinding, and redirects are not followed.
 - **Delivery:** up to 6 attempts with exponential backoff, and the endpoint auto-disables after 20 consecutive failures. Delivery logs are visible in the portal.
 
@@ -375,7 +375,7 @@ Doc 20 Phase 5: generate more than websites. The website, AI assistant and voice
 
 ### 13.2 Custom domains (`domains/presence/domains.py`, `services/domain_service.py`)
 ```text
-owner adds bellavista.ph ─▶ TXT _gumaweb.bellavista.ph = gumaweb-verify=<token> ─▶ verify (dnspython)
+owner adds bellavista.ph ─▶ TXT _gumazeus.bellavista.ph = gumazeus-verify=<token> ─▶ verify (dnspython)
    ─▶ "serve website" ─▶ website.url = https://bellavista.ph/ ─▶ republish (canonical, sitemap)
    ─▶ every publish also writes _d/bellavista.ph/ ─▶ nginx maps Host (bare or www.) to that directory
    ─▶ Caddy on-demand TLS asks GET /public/domains/tls-check?domain=… (200 only if verified and serving)

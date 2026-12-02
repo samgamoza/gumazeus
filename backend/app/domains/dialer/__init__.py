@@ -41,7 +41,7 @@ class PushStatus(StrEnum):
 
 @dataclass(frozen=True)
 class DialerContact:
-    external_ref: str  # "gw:business:<uuid>": how outcomes find their way back
+    external_ref: str  # "gz:business:<uuid>": how outcomes find their way back
     company_name: str
     phone_e164: str  # always "+<country><number>": use to_e164()
     first_name: str | None = None
@@ -124,7 +124,7 @@ def to_e164(phone: str | None) -> str | None:
 
 
 def external_ref(business_id: object) -> str:
-    return f"gw:business:{business_id}"
+    return f"gz:business:{business_id}"
 
 
 def build_dialer(provider: str) -> Dialer:

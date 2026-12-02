@@ -4,8 +4,8 @@
 # Re-running is safe: it pulls the latest code and rebuilds, keeping .env and the data volumes.
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/samgamoza/gumaweb.git}"
-APP_DIR="${APP_DIR:-$HOME/gumaweb}"
+REPO_URL="${REPO_URL:-https://github.com/samgamoza/gumazeus.git}"
+APP_DIR="${APP_DIR:-$HOME/gumazeus}"
 BRANCH="${BRANCH:-main}"
 
 # 1. Docker Engine + Compose plugin (official convenience script)
@@ -26,31 +26,31 @@ cd "$APP_DIR"
 
 # 3. .env (first run only): browse-by address = this VM's LAN IP, standard ports, random secrets
 if [ ! -f .env ]; then
-  HOST_IP="${GW_HOST:-$(hostname -I | awk '{print $1}')}"
+  HOST_IP="${GZ_HOST:-$(hostname -I | awk '{print $1}')}"
   ADMIN_PASSWORD="Gw-$(openssl rand -hex 6)!"
   cat > .env <<EOF
 COMPOSE_FILE=docker-compose.yml:docker-compose.server.yml
-GW_HOST=${HOST_IP}
-GW_PORTAL_PORT=3000
-GW_API_PORT=8000
-GW_SITES_PORT=8080
-GW_MAILPIT_PORT=8025
-GW_POSTGRES_PORT=127.0.0.1:5432
-GW_REDIS_PORT=127.0.0.1:6379
+GZ_HOST=${HOST_IP}
+GZ_PORTAL_PORT=3000
+GZ_API_PORT=8000
+GZ_SITES_PORT=8080
+GZ_MAILPIT_PORT=8025
+GZ_POSTGRES_PORT=127.0.0.1:5432
+GZ_REDIS_PORT=127.0.0.1:6379
 POSTGRES_PASSWORD=$(openssl rand -hex 16)
 JWT_SECRET_KEY=$(openssl rand -hex 48)
-FIRST_ADMIN_EMAIL=admin@gumaweb.io
+FIRST_ADMIN_EMAIL=admin@gumazeus.io
 FIRST_ADMIN_PASSWORD=${ADMIN_PASSWORD}
 AI_ENABLED=false
 EOF
   chmod 600 .env
-  echo ">> Created .env. Admin login: admin@gumaweb.io / ${ADMIN_PASSWORD}  (also stored in $APP_DIR/.env)"
+  echo ">> Created .env. Admin login: admin@gumazeus.io / ${ADMIN_PASSWORD}  (also stored in $APP_DIR/.env)"
 fi
 
 # 4. Build and start (detached). docker-compose.server.yml restarts services after a VM reboot.
 $DOCKER compose up -d --build
 
-HOST_IP="$(grep '^GW_HOST=' .env | cut -d= -f2)"
+HOST_IP="$(grep '^GZ_HOST=' .env | cut -d= -f2)"
 cat <<EOF
 
 Gumazeus is starting (the first build takes several minutes). From any machine on your network:

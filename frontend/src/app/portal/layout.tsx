@@ -51,7 +51,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 export default function PortalLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="theme-gw">
+    <div className="theme-gz">
       <AuthGuard roles={["customer"]}>
         <Shell>{children}</Shell>
       </AuthGuard>
